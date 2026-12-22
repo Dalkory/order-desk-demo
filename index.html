@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Заявка · Снаблиния</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="reply" viewBox="0 0 24 24"><path d="M5 4v7q0 4 4 4h10m-5-5 5 5-5 5"/></symbol>
+    <symbol id="org" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1m-3 6v-2m-9 2h18"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3h1m7 0v6h6M9 13h6m-6 4h4"/></symbol>
+  </svg>
+  <header><div class="wrap mast">
+    <div class="brand"><img width="34" height="34" src="mark.svg" alt="">Снаблиния</div>
+    <span class="division">Кабинет покупателя</span>
+    <button class="buyer" id="payer" aria-haspopup="dialog" disabled><svg><use href="#org"/></svg><span id="buyer">Реквизиты</span><svg><use href="#down"/></svg></button>
+  </div></header>
+  <main class="wrap">
+    <div class="title">
+      <div class="headline"><h1 id="number">Заявка</h1><button id="copyNumber" class="plain" aria-label="Скопировать номер заявки" title="Скопировать номер заявки" disabled><svg><use href="#copy"/></svg></button></div>
+      <label class="picker"><svg><use href="#sliders"/></svg><span>Демо</span>
+        <select id="demo" aria-label="Состояние демо" disabled>
+          <option value="received">Заявка получена</option>
+          <option value="partial" selected>Идёт подбор</option>
+          <option value="review">Нужно согласование</option>
+          <option value="confirmed">Ожидается оплата</option>
+          <option value="paid">Оплата получена</option>
+        </select><svg><use href="#down"/></svg>
+      </label>
+    </div>
+    <div id="loading" role="status">Загружаем заявку…</div>
+    <noscript>Для просмотра заявки включите JavaScript.</noscript>
+    <div id="desk" hidden>
+      <section class="summary" aria-label="Состояние заявки">
+        <article class="progress">
+          <div class="eyebrow">Обработка заявки</div>
+          <h2 id="stage"></h2>
+          <p id="guide"></p>
+          <ol id="steps" aria-label="Этапы заявки"></ol>
+        </article>
+        <aside class="money">
+          <div class="flex"><span id="priceLabel"></span><span id="payment"></span></div>
+          <strong id="total"></strong>
+          <p id="note"></p>
+          <div class="actions">
+            <button id="approve" class="btn" hidden>Согласовать 9 позиций</button>
+            <a id="bill" class="btn" download hidden><svg><use href="#download"/></svg>Скачать счёт <span>PDF</span></a>
+          </div>
+        </aside>
+      </section>
+      <section class="panel" aria-labelledby="listTitle">
+        <div class="toolbar">
+          <h2 id="listTitle">Состав заявки</h2>
+          <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Название или артикул" aria-label="Найти по названию или артикулу" maxlength="160" autocomplete="off"></label>
+          <div class="tabs" role="group" aria-label="Фильтр позиций">
+            <button data-filter="all">Все <span></span></button>
+            <button data-filter="matched">Подобраны <span></span></button>
+            <button data-filter="other">В подборе <span></span></button>
+          </div>
+        </div>
+        <div class="visually" id="count" aria-live="polite"></div>
+        <table aria-label="Товары из заявки и предложения поставщика">
+          <thead><tr><th>Товар и предложение поставщика</th><th>Кол-во</th><th>Цена за ед.</th><th>Сумма</th><th>Отгрузка</th></tr></thead>
+          <tbody id="lines"></tbody>
+        </table>
+        <div id="empty" hidden><h3>Таких позиций нет</h3><button class="link" id="reset">Показать всю заявку</button></div>
+        <div class="bottom"><span id="subtotal"></span><strong id="amount"></strong></div>
+      </section>
+    </div>
+    <footer><span>Учебная заявка. Счёт не предназначен для оплаты.</span><button class="link" id="info" disabled>Реквизиты плательщика</button></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="flex"><h2 id="dialogTitle"></h2><button class="plain" id="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button></div>
+    <div id="contents"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
