@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="226" viewBox="0 0 300 226">
+  <defs>
+    <pattern id="grid" width="34.64" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L34.64 20M0 20L34.64 0" fill="none" stroke="#719be0" stroke-opacity=".17" stroke-width=".65"/></pattern>
+    <linearGradient id="fade" x2="1" y2="0.35"><stop stop-color="#102e58"/><stop offset="1" stop-color="#102e58" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bottom" x2="0" y2="1"><stop offset=".38" stop-color="#102e58" stop-opacity="0"/><stop offset=".92" stop-color="#102e58"/></linearGradient>
+  </defs>
+  <rect width="300" height="226" fill="url(#grid)"/>
+  <g stroke="#86c7ff" stroke-width="1" fill="none" opacity=".53" transform="translate(18 -8)">
+    <path d="M136 136v-32q0-24 21-36l137-79M201 172v-40q0-11 13-19l109-63"/>
+    <path d="M145 145v-30q0-23 23-38L300 1M188 164v-38q0-18 17-28l105-61" stroke-dasharray="4 5"/>
+    <g transform="translate(242,55) rotate(-30)">
+      <ellipse rx="19" ry="33"/><ellipse cx="-8" rx="19" ry="33"/><ellipse cx="-11" rx="17" ry="32"/><ellipse cx="-54" rx="17" ry="32"/>
+      <path d="M0-33h-8M-8 33H0M0-32h77M0 32h77"/>
+    </g>
+    <ellipse cx="169" cy="142" rx="33" ry="16"/>
+    <path d="M136 143v27m66-28v28"/>
+    <ellipse cx="169" cy="169" rx="37" ry="19"/><ellipse cx="169" cy="175" rx="37" ry="19"/>
+    <path d="M168 50v152M104 139l183-106" stroke-dasharray="8 5"/>
+    <path d="M113 72v77m-5-73 10 5m-10 56 10 5M151 44 260-19M155 35l-1 14"/>
+  </g><rect width="300" height="226" fill="url(#fade)"/><rect width="300" height="226" fill="url(#bottom)"/>
+</svg>
